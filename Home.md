@@ -6,4 +6,4 @@ Enjoy the beauty of the sea right in your code editor! 🐟🐠🐡🦈🐢
 
 ***
 
-This wiki will be used to document the main parts of the extension and how they were implemented.
+The main purpose of this wiki is to document the key components of the extension and provide details on how they were implemented.
