@@ -66,3 +66,53 @@ resolveWebviewView(webviewView: vscode.WebviewView): void | Thenable<void> {
 ```
 
 This method sets the private webview object and sets the options and HTML of the webview. All of this code can be found in the [extension.ts file](https://github.com/Perla-Al-Haddad/vs-code-aquarium/blob/main/src/extension.ts).
+
+## Adding custom css and html to the view
+
+The `_getHtmlForWebview` method formats and returns the html of our view:
+``` typescript
+/**
+ * This function formats the HTML for the webview
+ * 
+ * It imports the style sheets and background images and sets up the structure of the HTML
+ * 
+ * @param webview 
+ * @returns HTML string for the webview
+ */
+protected _getHtmlForWebview(webview: vscode.Webview) : string {
+	const stylesPathMainPath = vscode.Uri.joinPath(
+		this._extensionUri,
+		'media',
+		'style.css',
+	);
+	const backgroundPathMainPath = vscode.Uri.joinPath(
+		this._extensionUri,
+		'media',
+		'background.png',
+	);
+
+	const stylesMainUri = webview.asWebviewUri(stylesPathMainPath);
+	const backgroundImageUri = webview.asWebviewUri(backgroundPathMainPath);
+
+	return `<!DOCTYPE html>
+		<html lang="en">
+			<head>
+				<meta charset="UTF-8">
+				<meta name="viewport" content="width=device-width, initial-scale=1.0">
+				<link href="${stylesMainUri}" rel="stylesheet">
+				<style>
+					.aquarium-view {
+						background-image: url('${backgroundImageUri}');
+					}
+				</style>
+				<title>VS Code Aquarium</title>
+			</head>
+			<body>
+				<div class='aquarium-view'>
+				</div>
+			</body>
+		</html>
+	`;
+}
+```
+
